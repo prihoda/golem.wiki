@@ -227,6 +227,8 @@ To see all the templates in action check out the *Example chatbot*.
 
 # Platforms
 
+Currently [Facebook Messenger](http://messenger.com) and [Telegram](http://telegram.com) platforms are supported.
+
 # Response types
 
 ***
