@@ -13,9 +13,9 @@ TL;DR: Here's what you'll need to do to build your own bot:
 
 # How to use this module
 
-## In your custom server app
+## Using django
 
-## Using django example project
+## Using a different framework
 
 # Wit training
 

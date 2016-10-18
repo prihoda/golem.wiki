@@ -1,7 +1,7 @@
 - **[Top](#golem-build-your-own-bot)**
 - **[How to use this module](#how-to-use-this-module)**
-  - [Example project](#example-project)
-  - [Custom implementation](#custom-implementation)
+  - [Using django](#using-django)
+  - [Using a different framework](#using-a-different-framework)
 - **[Wit training](#wit-training)**
 - **[Context](#context)**
 - **[Flows and states](#flows-and-states)**
