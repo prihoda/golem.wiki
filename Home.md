@@ -11,13 +11,16 @@ TL;DR: Here's what you'll need to do to build your own bot:
   - implement *python functions* for custom actions such as returning items from the database
 6. Profit!
 
+
 # How to use this module
 
 ## Django
 
 ## Other web frameworks
 
+<!-- 
 # Wit training
+-->
 
 # Context
 
@@ -59,20 +62,23 @@ Flows are defined in python like so:
          
 ```
 
-## Moving between states
+## How it works
 
-This is how the next state is determined:
+This is how the whole process works:
 
-1. A new message is received
-2. If *_state* is present (used in button callbacks)
-  - Move to *_state*
-3. Else if *intent* is present
-  - Look at ...
-  - Look at ...
-4. Else if no intent is present or no state found for intent
-  - Look at ...
-  - Look at ...
-5. Else stay in current state
+1. Wait for new message
+2. A new message is received
+3. Parse message using Wit
+  - If *_state* is received in message, move to *_state* (used in button callbacks)
+  - If *intent* is received in message
+      - Look at ...
+      - Look at ...
+3. Run accept action of current state, return tuple (messages, new_state)
+4. Send messages returned by action (if any)
+5. Check state returned by action
+  - If None, stay in current state. Continue from 1.  
+  - If it is present, continue from 7.
+6. Run init action of new state, return tuple (messages, new_state). Continue from 5.
   
 # Actions
 
