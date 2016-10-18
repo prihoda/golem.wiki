@@ -1,7 +1,7 @@
 - **[Top](#golem-build-your-own-bot)**
 - **[How to use this module](#how-to-use-this-module)**
-  - [Using django](#using-django)
-  - [Using a different framework](#using-a-different-framework)
+  - [Django](#django)
+  - [Other web frameworks](#other-web-frameworks)
 - **[Wit training](#wit-training)**
 - **[Context](#context)**
 - **[Flows and states](#flows-and-states)**
