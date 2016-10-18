@@ -1,13 +1,13 @@
-- **[Top](#golembuildyourownbot) **
-- **[How to use this module](#How to use this module) **
+- **[Top](#golembuildyourownbot)**
+- **[How to use this module](#How to use this module)**
   - [Example project](#Using django example project)
   - [Custom implementation](#In your custom server app)
-- **[](#Wit training) **
-- **[](#Context) **
-- **[](#Flows and states) **
+- **[](#Wit training)**
+- **[](#Context)**
+- **[](#Flows and states)**
   - [](#Moving between states)
-- **[](#Actions) **
+- **[](#Actions)**
   - [](#Custom function actions)
   - [](#Template actions)
-- **[](#Platforms) **
-- **[](#Response types) **
+- **[](#Platforms)**
+- **[](#Response types)**
