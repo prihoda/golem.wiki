@@ -48,7 +48,13 @@ pip install -r golem/requirements.txt
 pip install -r requirements.txt
 ```
 
+### Wit and Facebook settings
+
 Now you have to specify your settings in the example/settings.py file.
+
+For Facebook Messenger: Follow the steps on [Messenger API Quickstart](https://developers.facebook.com/docs/messenger-platform/quickstart#steps)
+
+For Wit: create an account and and app on [Wit.ai](https://wit.ai).
 
 ### Running the server
 
