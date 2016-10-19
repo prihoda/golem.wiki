@@ -14,11 +14,66 @@ TL;DR: Here's what you'll need to do to build your own bot:
 
 # How to use this module
 
+First install the following tools:
+
+**Redis database**: [http://redis.io/download](http://redis.io/download)
+**Ngrok** (recommended, public tunnels to localhost): [https://ngrok.com/](https://ngrok.com/)
+
 ## Django
 
-## Other web frameworks
+The easiest way to use our module is using our [example project](https://github.com/prihoda/golem-example).
+
+Here's how to get started:
+
+```bash
+
+# create our project directory
+mkdir mychatbot
+cd mychatbot
+
+# clone the example project
+git clone https://github.com/prihoda/golem-example .
+
+# update the submodules (golem library)
+git submodule update --init --recursive
+git submodule foreach "git pull origin master"
+
+# create a virtual environment with python 3 (change to your python3 path!)
+virtualenv -p /usr/bin/python3.3 env
+source env/bin/activate
+
+# install all dependencies
+pip install -r golem/requirements.txt
+pip install -r requirements.txt
+```
+
+Now you have to specify your settings in the example/settings.py file.
+
+### Running the server
+
+First run the Redis server (in a separate terminal window):
+
+```bash
+# Run Redis database server
+./PATH_TO_REDIS/src/redis-server
+```
+
+And the ngrok tunnel:
+
+```bash
+# Run Ngrok tunnel to localhost
+./PATH_TO_NGROK/ngrok http 8000
+```
+
+When you're done, you can finally run the chatbot server:
+
+```bash
+python manage.py runserver
+```
 
 <!-- 
+## Other web frameworks
+
 # Wit training
 -->
 
@@ -231,10 +286,8 @@ Uses max_age=0, which means only values received in the last message are used.
 
 To see all the templates in action check out the *Example chatbot*.
 
-# Platforms
-
-Currently [Facebook Messenger](http://messenger.com) and [Telegram](http://telegram.com) platforms are supported.
-
 # Response types
 
-***
+# Platforms
+
+Currently only [Facebook Messenger](http://messenger.com) platform is supported.
