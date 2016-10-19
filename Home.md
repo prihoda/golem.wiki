@@ -17,6 +17,7 @@ TL;DR: Here's what you'll need to do to build your own bot:
 First install the following tools:
 
 **Redis database**: [http://redis.io/download](http://redis.io/download)
+
 **Ngrok** (recommended, public tunnels to localhost): [https://ngrok.com/](https://ngrok.com/)
 
 ## Django
