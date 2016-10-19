@@ -291,7 +291,7 @@ Uses max_age=0, which means only values received in the last message are used.
   </tr>
 </table>
 
-To see all the templates in action check out the *Example chatbot*.
+To see all the templates in action check out the [Example chatbot](https://github.com/prihoda/golem-example).
 
 # Response types
 
