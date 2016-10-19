@@ -298,3 +298,7 @@ To see all the templates in action check out the *Example chatbot*.
 # Platforms
 
 Currently only [Facebook Messenger](http://messenger.com) platform is supported.
+
+***
+
+Contact us at david.prihoda at gmail.com
