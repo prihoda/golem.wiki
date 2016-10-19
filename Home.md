@@ -301,4 +301,4 @@ Currently only [Facebook Messenger](http://messenger.com) platform is supported.
 
 ***
 
-Contact us at david.prihoda at gmail.com
+Contact us at david.prihoda at gmail.com, for public questions submit an issue.
