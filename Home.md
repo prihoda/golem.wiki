@@ -154,6 +154,28 @@ An action can be defined either by a **template** or by a **function**.
 
 ## Custom function actions
 
+You can also define actions by referencing python functions. 
+
+Consider this function taken from the golem-example project:
+
+```python
+def action_recommend(state):
+    query = state.dialog.context.get('query', max_age=0) # get entity query (from last message)
+    time = state.dialog.context.get('datetime', max_age=0) # get entity datetime (from last message)
+    budget = state.dialog.context.get('budget') # get entity budget from any previous message
+
+    result = look_for_something(at=time, query=query, budget=budget)
+
+    response = ['Here\'s what I found:']
+    response += result
+    return response, 'next_state'
+```
+The function takes the parameter *state* which is used to access the context and other properties of the dialog.
+It returns a tuple
+
+- A response (a String or a Response object) or an array of responses
+- Name of the new state (or None to stay in current state)
+
 ## Template actions
 
 Templates are used for common actions like sending text messages or requesting input. 
