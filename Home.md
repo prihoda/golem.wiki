@@ -317,6 +317,8 @@ To see all the templates in action check out the [Example chatbot](https://githu
 
 # Response types
 
+Docs in progress, check the [interfaces/facebook/responses.py](https://github.com/prihoda/golem/blob/master/interfaces/facebook/responses.py) file. 
+
 # Platforms
 
 Currently only [Facebook Messenger](http://messenger.com) platform is supported.
