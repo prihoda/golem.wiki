@@ -86,125 +86,6 @@ celery -A example beat -l info
 
 # Wit training
 -->
-
-
-# Flows and states
-
-The dialog is managed by flows. Each flow represents one or more intents and contains several states. 
-
-Your dialog begins in a flow called *default*. Each flow starts in the *root* state. 
-
-Flows are defined in python like so:
-
-```python
-{
-    'default' : { # name of the flow, automatically accept intent of the same name
-        'intent' : '(greeting|help)', # regex of additional intents to accept 
-        'states' : { # dictionary of states
-            'root' : { # the root state
-                'accept' : {
-                    'template' : 'message',
-                    'params' : {
-                        'message' : 'Hi, welcome to IT support! :)',
-                        'next' : 'question'
-                    }
-                }
-            },
-            'question' : {
-                'init' : my_custom_action,
-                'accept' : my_input_action
-            }
-         ...
-         
-```
-
-## States
-
-State is represented by a string path: 'flow_name.state_name'. It is used when we want to move to this state from other states. For example, the 'question' state above is represented by the string 'default.question'.
-
-When referencing a state in the same flow, it is possible to use only 'state_name' without the flow_name prefix.
-
-## Actions
-
-Each state has two actions - **init** and **accept**. 
-
-**Init** is run when you arrive directly from another state. It can be used to send messages to the user without requesting any input.
-
-**Accept** is run when a message from the user is received. It can be used for processing input.
-
-An action can be defined either by a **template** or by a **function**.
-
-### Custom function actions
-
-You can define actions by referencing python functions. 
-
-Consider this function taken from the golem-example project:
-
-```python
-def action_recommend(state):
-    query = state.dialog.context.get('query', max_age=0) # get entity query (from last message)
-    time = state.dialog.context.get('datetime', max_age=0) # get entity datetime (from last message)
-    budget = state.dialog.context.get('budget') # get entity budget from any previous message
-
-    result = look_for_something(at=time, query=query, budget=budget)
-
-    response = ['Here\'s what I found:']
-    response += result
-    return response, 'next_state'
-```
-The function takes the parameter *state* which is used to access the context and other properties of the dialog.
-It returns a tuple:
-
-- A response (a String or a Response object) or an array of responses
-- Name of the new state (or None to stay in current state)
-  - Add ':accept' to the state name to run the accept action right after moving, as if the user received a message in the new state.
-  - If no action suffix is specified, the **init** action will be executed
-
-
-### Action templates
-
-Templates are used for common actions like sending text messages or requesting input. 
-
-```python
-  ...
-  'root' : {
-      'accept' : {
-          'template' : 'message',
-          'params' : {
-              'message' : 'Hi, welcome to IT support! :)',
-              'next' : 'question'
-          }
-      }
-  }
-  ...
-```
-See the [Action templates](#action-templates) section below for all templates.
-
-## How it works
-
-This is how the whole process works:
-
-1. Wait for new message
-2. Parse message using Wit
-  - If *_state* entity is received in message, move to *_state* (used in button callbacks). If *_state* has *:action* suffix, run the action, otherwise run the *init* action (!).
-  - Otherwise if *intent* is received in message
-      - Look at all states of the **current** flow. If they have an 'intent' field that matches the intent, move there.
-      - Look at all flows, if a flow's name or its 'intent' field matches the current intent, move to flow.root
-3. Run *accept* action of current state, return tuple (messages, new_state). 
-4. Send messages returned by action (if any)
-5. Check state name returned by action
-  - If None, stay in current state. Continue from 1. 
-  - If negative number, move back that number of times. For example, -1 moves to the previous state 
-  - If state name has ':init' suffix or no suffix, move to the state and continue from 6.
-  - Otherwise if state has ':accept' suffix, move to the state and continue from 3.
-6. Run *init* action of new state, return tuple (messages, new_state) and continue from 4. Or if no init action was defined, continue from 1.
-  
-To sum up, moving between states can be done in three ways:
-
-- By receiving the 'intent' entity. This way we can move between states of the current flow, or to the root state of a different flow.
-- By receiving the '_state' entity, defining a state name (optionally with action suffix). This way we can move to a different state using quick replies and buttons.
-- By returning a state name as a second parameter of a custom function (optionally with action suffix), this works same as the '_state' entity. This way we can move between states right away.
-
 # Context
 
 Context a storage of entity values extracted from message text. 
@@ -261,19 +142,187 @@ query_value = query.get('value')
 query_age = query.get('age')
 ```
 
+
 Returns None, None if no value up to max_age is present.
 
 ### context.get_all_first(self, entity, max_age=None, key='value')
 
 Get list of all newest values (received in the same message) up to max_age. Returns [] if no values are present.
 
+### context.has_any(self, entities, max_age=None):
+
+Check whether the context contains values of any of the specified entities. Can be used to check whether this state understands the message or whether we should manually move somewhere else (e.g. to the default state).
+
 ### context.set(self, entity, value_dict):
 
-Add a custom value to the context:
+Add a custom value with age=0 to the context:
 ```python
 context.set('tag', {'value':'rock'})
 context.set('query', {'value':'concert', 'metadata':{'some':'field'}})
 ```
+
+# Flows and states
+
+The dialog is managed by flows. Each flow represents one or more intents and contains several states. 
+
+Your dialog begins in a flow called *default*. Each flow starts in the *root* state. 
+
+Flows are defined in python like so:
+
+```python
+{
+    'default' : { # name of the flow, automatically accept intent of the same name
+        'intent' : '(greeting|help)', # regex of additional intents to accept 
+        'states' : { # dictionary of states
+            'root' : { # the root state
+                'accept' : { # action defined by a template
+                    'template' : 'message',
+                    'params' : {
+                        'message' : 'Hi, welcome to IT support! :)',
+                        'next' : 'question'
+                    }
+                }
+            },
+            'question' : {
+                'init' : my_custom_action, # action defined by a function
+                'accept' : my_input_action
+            },
+            'like' : {
+                'intent' : 'like', # move to this state if intent 'like' is accepted in the 'default' flow
+                'accept' : my_like_action
+            }
+         ...
+        }
+    }
+```
+
+## States
+
+State is represented by a string path: 'flow_name.state_name'. It is used when we want to move to this state from other states. For example, the 'question' state above is represented by the string 'default.question'.
+
+When referencing a state in the same flow, it is possible to use only 'state_name' without the flow_name prefix.
+
+## Actions
+
+Each state has two actions - **init** and **accept**. 
+
+**Init** is run when you arrive directly from another state. It can be used to send messages to the user without requesting any input.
+
+**Accept** is run when a message from the user is received. It can be used for processing input and returning a response.
+
+An action can be defined either by a **template** or by a **function**.
+
+### Custom function actions
+
+You can define actions by referencing python functions. 
+
+For example, this function will send a message and move to the 'default.how_are_you' state, where it will wait for user response.
+
+```python
+def action_intro(state):
+    message = 'Hi, how are you?'
+    return message, 'default.how_are_you'
+```
+
+The function takes the parameter *state* which is used to access the context and other properties of the dialog.
+It returns a tuple:
+
+- A response (a String or a Response object) or an array of responses
+- Name of the new state (or None to stay in current state)
+  - Add ':accept' to the state name to run the accept action right after moving, as if the user received a message in the new state.
+  - If no action suffix is specified, the **init** action will be executed
+
+Consider this function that recommends items based on a query, time and budget:
+
+```python
+def action_recommend(state):
+    query = state.dialog.context.get('query', max_age=0) # get entity query (from last message)
+    time = state.dialog.context.get('datetime', max_age=0) # get entity datetime (from last message)
+    budget = state.dialog.context.get('budget') # get entity budget from any previous message
+
+    results = look_for_something(at=time, query=query, budget=budget)
+
+    response = []
+    response.append(TextMessage('Ok, got it.'))
+    response.append('Here\'s what I found:')
+    carousel = GenericTemplateMessage()
+    for result in results:
+      element = carousel.create_element(title='Title', image_url='http://example.com/image.jpg')
+      element.create_button(title='Show', url='http://example.com')
+    response.append(carousel)
+    return response, None # return None to stay in current state
+```
+
+Since None is returned, we will stay in the same state. Now, when any message is received, we will run the action again, returning an updated response.
+
+However, if none of the 'query', 'time', and 'budget' entities are extracted, the returned message will be exactly the same. In this case, we rather want to move to a different state and check what to do. We can improve our action like this:
+
+```python
+def action_recommend(state):
+    if not state.dialog.context.has_any(['_state','intent','query','budget','time'], max_age=0):
+        return None, 'default.root:accept'
+    ...
+```
+
+And in the default.root state, we will decide where to go based on extracted entities:
+
+```python
+def action_default(state):
+    # If 'query' or 'budget' entity is present, move to the search.root state and call the accept action
+    if state.dialog.context.has_any(['query','budget']):
+        return None, 'recommend.root:accept'
+    # If 'currency' entity is present, move to currency.update state and call the accept action
+    if state.dialog.context.has_any(['currency']):
+        return None, 'currency.update:accept'
+    
+    return 'Not sure what you mean :P', None
+```
+
+
+### Action templates
+
+Templates are used for common simple actions like sending text messages or requesting input. 
+
+```python
+  ...
+  'root' : {
+      'accept' : {
+          'template' : 'message', # template type
+          'params' : { # template params 
+              'message' : 'Hi, welcome to IT support! :)', # message to send
+              'next' : 'question' # name of next state
+          }
+      }
+  }
+  ...
+```
+See the [Action templates](#action-templates) section below for all templates.
+
+## How it works
+
+This is how the whole process works:
+
+1. Wait for new message
+2. Parse message using Wit
+  - If *_state* entity is received in message, move to *_state* (used in button callbacks). If *_state* has *:action* suffix, run the action, otherwise run the *init* action (!).
+  - Otherwise if *intent* is received in message
+      - Look at all states of the **current** flow. If they have an 'intent' field that matches the intent, move there.
+      - Look at all flows, if a flow's name or its 'intent' field matches the current intent, move to flow.root
+3. Run *accept* action of current state, return tuple (messages, new_state). 
+4. Send messages returned by action (if any)
+5. Check state name returned by action
+  - If None, stay in current state. Continue from 1. 
+  - If negative number, move back that number of times. For example, -1 moves to the previous state 
+  - If state name has ':init' suffix or no suffix, move to the state and continue from 6.
+  - Otherwise if state has ':accept' suffix, move to the state and continue from 3.
+6. Run *init* action of new state, return tuple (messages, new_state) and continue from 4. Or if no init action was defined, continue from 1.
+  
+To sum up, moving between states can be done in three ways:
+
+- By receiving the 'intent' entity. This way we can move between states of the current flow, or to the root state of a different flow.
+- By receiving the '_state' entity, defining a state name (optionally with action suffix). This way we can move to a different state using quick replies and buttons.
+- By returning a state name as a second parameter of a custom function (optionally with action suffix), this works same as the '_state' entity. This way we can move between states right away.
+
 
 # Response types
 
