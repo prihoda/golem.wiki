@@ -329,16 +329,16 @@ This is how the whole process works:
 
 1. Wait for new message
 2. Parse message using Wit
-    - If *_state* entity is received in message, move to *_state* (used in button callbacks). If *_state* has *:action* suffix, run the action, otherwise run the *init* action (!).
-    - Otherwise if *intent* is received in message
+    - If *_state* entity is received in message, move to *_state*. Uused in button callbacks. If *_state* has *:action* suffix, run the action, otherwise run the *init* action.
+    - Otherwise if *intent* is received in message:
         - Look at all states of the **current** flow. If they have an 'intent' field that matches the intent, move there.
-        - Look at all flows, if a flow's name or its 'intent' field matches the current intent, move to flow.root
+        - Look at all flows, if a flow's name or its 'intent' field matches the current intent, move to the flow's root state.
 3. Run *accept* action of current state, return tuple (messages, new_state). 
-4. Send messages returned by action (if any)
-5. Check state name returned by action
+4. Send messages returned by action (if any).
+5. Check state name returned by action:
     - If None, stay in current state. Continue from 1. 
-    - If negative number, move back that number of times. For example, -1 moves to the previous state 
-    - If state name has ':init' suffix or no suffix, move to the state and continue from 6.
+    - Otherwise if negative number, move back that number of times and run the *init* action. For example, -1 moves to the previous state .
+    - Otherwise if state name has ':init' suffix or no suffix, move to the state and continue from 6.
     - Otherwise if state has ':accept' suffix, move to the state and continue from 3.
 6. Run *init* action of new state, return tuple (messages, new_state) and continue from 4. Or if no init action was defined, continue from 1.
   
