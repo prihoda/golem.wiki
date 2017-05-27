@@ -16,6 +16,8 @@ TL;DR: Here's what you'll need to do to build your own bot:
 
 First install the following tools:
 
+**Python 3.5+**: [https://www.python.org/downloads/](https://www.python.org/downloads/)
+
 **Redis database**: [http://redis.io/download](http://redis.io/download)
 
 **Ngrok** (recommended, public tunnels to localhost): [https://ngrok.com/](https://ngrok.com/)
@@ -35,12 +37,12 @@ cd mychatbot
 # clone the example project
 git clone https://github.com/prihoda/golem-example .
 
-# create a virtual environment with python 3 (change to your python3 path!)
-virtualenv -p /usr/bin/python3.3 env
+# create a virtual environment with python 3.5
+virtualenv -p python3.5 env
 source env/bin/activate
 
-# install all dependencies
-pip install -r requirements.txt
+# install django-golem dependency
+pip install django-golem
 ```
 
 ### Wit and Facebook settings
@@ -60,7 +62,7 @@ First run the Redis server (in a separate terminal window):
 ./PATH_TO_REDIS/src/redis-server
 ```
 
-And the ngrok tunnel:
+And the ngrok tunnel to make our localhost visible to Facebook:
 
 ```bash
 # Run Ngrok tunnel to localhost
@@ -75,17 +77,11 @@ python manage.py runserver
 
 And the celery workers that will process our messages:
 
-
 ```bash
 celery -A example worker -l info
 celery -A example beat -l info
 ```
 
-<!-- 
-## Other web frameworks
-
-# Wit training
--->
 # Context
 
 Context a storage of entity values extracted from message text. 
