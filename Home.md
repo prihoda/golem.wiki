@@ -356,7 +356,9 @@ Docs in progress, check the [golem/core/responses.py](https://github.com/prihoda
 ## Text message
 
 ```python
+# can be defined directly as string
 message = "Hi :) How can I help you?"
+# or as a TextMessage (this way we can add buttons and quick replies)
 message = TextMessage("Hi :) How can I help you?")
 ```
 
