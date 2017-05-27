@@ -277,6 +277,18 @@ def action_recommend(state):
     ...
 ```
 
+Since this is quite common, we provide a shorthand for this called `require_one_of`:
+
+```python
+from golem.core.flow import require_one_of
+
+@require_one_of(['query','budget','time'])
+def action_recommend(state):
+    ...
+```
+
+When calling the function, we will automatically move to the 'default.root' state if none of the supplied messages were provided in the last user message.
+
 And in the default.root state, we will decide where to go based on extracted entities:
 
 ```python
