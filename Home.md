@@ -97,9 +97,11 @@ We also keep the previous values. Each value in the context has an *age* which s
 
 For each entity, the context stores a list of its values. An entity value is a dictionary with the following fields:
 ```python
+query = context.get('query')
+# query:
 {
-  'value' : 'concert', # Value field, contains the extracted value
-  'age' : 2,           # Age of the value (0 = received in last message, 1 = previous, ...)
+  'value' : 'concert',  # Value field, contains the extracted value
+  'age' : 2,            # Age of the value (0 = received in last message, 1 = previous, ...)
   'metadata' : { ... }, # Optional metadata field from Wit metadata of this value (string parsed as JSON)
   'confidence' : 0.81346740881314 # Wit confidence about the parsed entity
   'counter' : 65, # Context counter used to calculate the value age, can be ignored
@@ -119,15 +121,27 @@ Some entities have special meaning:
 
 Context can be accessed and modified using the following functions:
 
+#### context.get(entity, max_age=None, key='value', ...)
+
+Get the single newest value of an entity up to max_age. Returns None if no value is present. 
+
+The *key* parameter defines whether to return the whole dictionary (key=None) or only the value field (key='value').
+
+```python
+query = context.get('query', max_age=0)
+print(query) # 'concert'
+query = context.get('query', max_age=0, key=None)
+print(query) # {'value' : 'concert', 'age':0, ...}
+```
+
 #### context.get_all(entity, max_age=None, key='value', ...)
 
 Get list of all values of an entity up to max_age.
 
-The *key* parameter defines whether to return the whole dictionary (key=None) or only the value field (key='value').
-
-#### context.get(entity, max_age=None, key='value', ...)
-
-Get the single newest value of an entity up to max_age. Returns None if no value is present. 
+```python
+queries = context.get('query', max_age=5)
+print(queries) # ['concert','exhibition']
+```
 
 #### context.get_age(entity, max_age=None, key='value', ...)
 
