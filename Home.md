@@ -42,7 +42,7 @@ virtualenv -p python3.5 env
 source env/bin/activate
 
 # install django-golem dependency
-pip install django-golem
+pip install ./requirements.txt
 ```
 
 ### Wit and Facebook settings
@@ -111,7 +111,9 @@ query = context.get('query')
 Some entities have special meaning:
 
 - *_state*: Used to move to a different state when received in payload
+    - For example '_state' : {'value' : 'default.root:accept', ...}
 - *_message_text*: Plaintext of the message received from the user
+    - For example '_message_text' : {'value' : 'Hi, how are you?', ...}
 
 ## Context functions
 
@@ -362,10 +364,13 @@ message = TextMessage("Hi :) How can I help you?")
 
 ```python
 message = TextMessage("Hi :) How can I help you?")
-# Adding payload to entities (and moving using the '_state' entity)
-message.create_button(title='Suggestions', payload={'_state':'faq.root:accept'})
-# Or opening a webpage
+# Open a webpage
 message.create_button(title='Example', url='http://example.com')
+# Or send payload - add entities to the context
+message.create_button(title='Suggestions', payload={'query':{'value':'concert', 'metadata' : { ... }}})
+# Entity values can be also passed directly (without the dict wrapper):
+# The '_state' entity is used to move to a different state
+message.create_button(title='Suggestions', payload={'_state':'faq.root:accept'})
 ```
 
 ### Quick replies
