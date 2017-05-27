@@ -345,7 +345,7 @@ This is how the whole process works:
 To sum up, moving between states can be done in three ways:
 
 - By receiving the 'intent' entity. This way we can move between states of the current flow, or to the root state of a different flow.
-- By receiving the '_state' entity, defining a state name (optionally with action suffix). This way we can move to a different state using quick replies and buttons.
+- By receiving the '_state' entity, which contains a state name (optionally with action suffix). This way we can move to any state of any flow using quick replies and buttons.
 - By returning a state name as a second parameter of a custom function (optionally with action suffix), this works same as the '_state' entity. This way we can move between states right away.
 
 
