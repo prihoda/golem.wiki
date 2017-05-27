@@ -209,7 +209,9 @@ Flows are defined in python like so:
 
 ## States
 
-State represents state of a conversation. It can be referenced by a string path: 'flow_name.state_name'. This is used when we want to move to this state from other states. For example, the 'question' state above is represented by the string 'default.question'.
+State represents state of the conversation, each state provides custom actions. 
+
+A state can be referenced by a string path: 'flow_name.state_name'. This is used when we want to move to this state from other states. For example, the 'question' state above is represented by the string 'default.question'.
 
 When referencing a state in the same flow, it is possible to use only 'state_name' without the flow_name prefix.
 
