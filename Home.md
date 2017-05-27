@@ -158,7 +158,7 @@ Returns None, None if no value up to max_age is present.
 
 #### context.get_all_first(self, entity, max_age=None, key='value')
 
-Get list of all newest values (received in the same message) up to max_age. Returns [] if no values are present.
+Get list of all newest values (received in the same message) up to max_age. Returns empty list if no values are present.
 
 #### context.has_any(self, entities, max_age=None):
 
@@ -184,8 +184,8 @@ Flows are defined in python like so:
 {
     'default' : { # name of the flow, automatically accept intent of the same name
         'intent' : '(greeting|help)', # regex of additional intents to accept 
-        'states' : { # dictionary of states
-            'root' : { # the root state
+        'states' : { # states of the flow
+            'root' : { # the root state, required. Will move here on intent 'greeting' or 'help'
                 'accept' : { # action defined by a template
                     'template' : 'message',
                     'params' : {
@@ -194,7 +194,7 @@ Flows are defined in python like so:
                     }
                 }
             },
-            'question' : {
+            'question' : { 
                 'init' : my_custom_action, # action defined by a function
                 'accept' : my_input_action
             },
