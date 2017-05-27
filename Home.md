@@ -128,7 +128,7 @@ query = context.get('query', max_age=0)
 print(query) # 'concert'
 query = context.get('query', max_age=0, key=None)
 print(query) # {'value' : 'concert', 'age':0, ...}
-text = context.get('_message_text', max_age=0)
+text = context.get('_message_text')
 print(text) # 'Are there any concerts?'
 ```
 
@@ -377,9 +377,9 @@ message.create_button(title='Suggestions', payload={'_state':'faq.root:accept'})
 
 ```python
 message = TextMessage("Hi :) How can I help you?")
-# With payload, behaves just like a button
+# With payload, when clicked, behaves just like a button
 message.create_quick_reply(title='Top events', payload={'intent':'search'})
-# Or parsed as text
+# Or without payload to be parsed as text
 message.create_quick_reply(title='Weather')
 ```
 
