@@ -351,7 +351,7 @@ To sum up, moving between states can be done in three ways:
 
 # Response types
 
-Docs in progress, check the [golem/core/interfaces/facebook/responses.py](htts://github.com/prihoda/golem/blob/master/golem/core/interfaces/facebook/responses.py) file.
+Docs in progress, check the [golem/core/responses.py](https://github.com/prihoda/golem/blob/master/golem/core/responses.py) file.
 
 ## Text message
 
