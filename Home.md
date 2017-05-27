@@ -35,16 +35,11 @@ cd mychatbot
 # clone the example project
 git clone https://github.com/prihoda/golem-example .
 
-# update the submodules (golem library)
-git submodule update --init --recursive
-git submodule foreach "git pull origin master"
-
 # create a virtual environment with python 3 (change to your python3 path!)
 virtualenv -p /usr/bin/python3.3 env
 source env/bin/activate
 
 # install all dependencies
-pip install -r golem/requirements.txt
 pip install -r requirements.txt
 ```
 
@@ -78,21 +73,20 @@ When you're done, you can finally run the chatbot server:
 python manage.py runserver
 ```
 
+And the celery workers that will process our messages:
+
+
+```bash
+celery -A example worker -l info
+celery -A example beat -l info
+```
+
 <!-- 
 ## Other web frameworks
 
 # Wit training
 -->
 
-# Context
-
-Context is simply a storage of entity values. 
-When entities are parsed from a user's message we push the values to the context. We also keep the previous values.
-
-Each value in the context has an *age* which starts at 0 and is incremented with each user message. 
-This means that entities received in the current message have age 0, the ones in the previous one have age 1, etc.
-
-Find out more about the Context in the [Custom function actions](#customfunctionactions) section.
 
 # Flows and states
 
@@ -124,25 +118,13 @@ Flows are defined in python like so:
          
 ```
 
-## How it works
+## States
 
-This is how the whole process works:
+State is represented by a string path: 'flow_name.state_name'. It is used when we want to move to this state from other states. For example, the 'question' state above is represented by the string 'default.question'.
 
-1. Wait for new message
-2. A new message is received
-3. Parse message using Wit
-  - If *_state* is received in message, move to *_state* (used in button callbacks)
-  - If *intent* is received in message
-      - Look at ...
-      - Look at ...
-3. Run accept action of current state, return tuple (messages, new_state)
-4. Send messages returned by action (if any)
-5. Check state returned by action
-  - If None, stay in current state. Continue from 1.  
-  - If it is present, continue from 7.
-6. Run init action of new state, return tuple (messages, new_state). Continue from 5.
-  
-# Actions
+When referencing a state in the same flow, it is possible to use only 'state_name' without the flow_name prefix.
+
+## Actions
 
 Each state has two actions - **init** and **accept**. 
 
@@ -152,9 +134,9 @@ Each state has two actions - **init** and **accept**.
 
 An action can be defined either by a **template** or by a **function**.
 
-## Custom function actions
+### Custom function actions
 
-You can also define actions by referencing python functions. 
+You can define actions by referencing python functions. 
 
 Consider this function taken from the golem-example project:
 
@@ -171,16 +153,178 @@ def action_recommend(state):
     return response, 'next_state'
 ```
 The function takes the parameter *state* which is used to access the context and other properties of the dialog.
-It returns a tuple
+It returns a tuple:
 
 - A response (a String or a Response object) or an array of responses
 - Name of the new state (or None to stay in current state)
+  - Add ':accept' to the state name to run the accept action right after moving, as if the user received a message in the new state.
+  - If no action suffix is specified, the **init** action will be executed
 
-## Template actions
+
+### Action templates
 
 Templates are used for common actions like sending text messages or requesting input. 
 
-### Message
+```python
+  ...
+  'root' : {
+      'accept' : {
+          'template' : 'message',
+          'params' : {
+              'message' : 'Hi, welcome to IT support! :)',
+              'next' : 'question'
+          }
+      }
+  }
+  ...
+```
+See the [Action templates](#action-templates) section below for all templates.
+
+## How it works
+
+This is how the whole process works:
+
+1. Wait for new message
+2. Parse message using Wit
+  - If *_state* entity is received in message, move to *_state* (used in button callbacks). If *_state* has *:action* suffix, run the action, otherwise run the *init* action (!).
+  - Otherwise if *intent* is received in message
+      - Look at all states of the **current** flow. If they have an 'intent' field that matches the intent, move there.
+      - Look at all flows, if a flow's name or its 'intent' field matches the current intent, move to flow.root
+3. Run *accept* action of current state, return tuple (messages, new_state). 
+4. Send messages returned by action (if any)
+5. Check state name returned by action
+  - If None, stay in current state. Continue from 1. 
+  - If negative number, move back that number of times. For example, -1 moves to the previous state 
+  - If state name has ':init' suffix or no suffix, move to the state and continue from 6.
+  - Otherwise if state has ':accept' suffix, move to the state and continue from 3.
+6. Run *init* action of new state, return tuple (messages, new_state) and continue from 4. Or if no init action was defined, continue from 1.
+  
+To sum up, moving between states can be done in three ways:
+
+- By receiving the 'intent' entity. This way we can move between states of the current flow, or to the root state of a different flow.
+- By receiving the '_state' entity, defining a state name (optionally with action suffix). This way we can move to a different state using quick replies and buttons.
+- By returning a state name as a second parameter of a custom function (optionally with action suffix), this works same as the '_state' entity. This way we can move between states right away.
+
+# Context
+
+Context a storage of entity values extracted from message text. 
+When entities are parsed from a user's message we push the values to the context. 
+
+We also keep the previous values. Each value in the context has an *age* which starts at 0 and is incremented with each user message. This means that entities received in the current message have age 0, the ones in the previous one have age 1, etc.
+
+## Context values
+
+For each entity, the context stores a list of its values. An entity value is a dictionary with the following fields:
+```python
+{
+  'value' : 'concert', # Value field, contains the extracted value
+  'age' : 2,           # Age of the value (0 = received in last message, 1 = previous, ...)
+  'metadata' : { ... }, # Optional metadata field from Wit metadata of this value (string parsed as JSON)
+  'confidence' : 0.81346740881314 # Wit confidence about the parsed entity
+  'counter' : 65, # Context counter used to calculate the value age, can be ignored
+  'custom_field' : 'other value', # any custom field can be added when adding values to context via a button payload
+  ...
+}
+```
+
+## Special entities
+
+Some entities have special meaning:
+
+- *_state*: Used to move to a different state when received in payload
+- *_message_text*: Plaintext of the message received from the user
+
+## Context functions
+
+Context can be accessed and modified using the following functions:
+
+### context.get_all(self, entity, max_age=None, limit=None, key='value', ignored_values=[])
+
+Get list of all values of an entity up to max_age.
+
+The *key* parameter defines whether to return the whole dictionary (key=None) or only the value field (key='value').
+
+### context.get(self, entity, max_age=None, key='value', ignored_values=[])
+
+Get the single newest value of an entity up to max_age. Returns None if no value is present. 
+
+Values in ignored_values are skipped.
+
+### context.get_age(self, entity, max_age=None, key='value', ignored_values=[])
+
+Shortcut to get value, age pair:
+```python
+query_value, query_age = context.get_age('query')
+# Is the same as calling
+query = context.get('query', key=None) or {}
+query_value = query.get('value')
+query_age = query.get('age')
+```
+
+Returns None, None if no value up to max_age is present.
+
+### context.get_all_first(self, entity, max_age=None, key='value')
+
+Get list of all newest values (received in the same message) up to max_age. Returns [] if no values are present.
+
+### context.set(self, entity, value_dict):
+
+Add a custom value to the context:
+```python
+context.set('tag', {'value':'rock'})
+context.set('query', {'value':'concert', 'metadata':{'some':'field'}})
+```
+
+# Response types
+
+Docs in progress, check the [golem/core/interfaces/facebook/responses.py](htts://github.com/prihoda/golem/blob/master/golem/core/interfaces/facebook/responses.py) file.
+
+## Text message
+
+```python
+message = "Hi :) How can I help you?"
+message = TextMessage("Hi :) How can I help you?")
+```
+
+### Buttons
+
+```python
+message = TextMessage("Hi :) How can I help you?")
+# Adding payload to entities (and moving using the '_state' entity)
+message.create_button(title='Suggestions', payload={'_state':'faq.root:accept'})
+# Or opening a webpage
+message.create_button(title='Example', url='http://example.com')
+```
+
+### Quick replies
+
+```python
+message = TextMessage("Hi :) How can I help you?")
+# With payload, behaves just like a button
+message.create_quick_reply(title='Top events', payload={'intent':'search'})
+# Or parsed as text
+message.create_quick_reply(title='Weather')
+```
+
+## Generic template
+
+```python
+carousel = GenericTemplateMessage()
+# Element with image (full-sized image is downloaded!)
+element = carousel.create_element(title='Required title', subtitle='Optional subtitle', image_url='Optional image url')
+# Add button to element just like to a text message
+element.create_button(title='Read article', url='http://example.com')
+```
+
+## Attachment
+
+```python
+message = AttachmentMessage(attachment_type='image', url='http://example.com/image.jpg')
+```
+
+# Action templates
+
+## Message
 
 **Usage:** Send one or more pre-defined messages.
 ```python
@@ -214,7 +358,7 @@ Templates are used for common actions like sending text messages or requesting i
   </tr>
 </table>
 
-### Input
+## Input
 
 **Usage:** Request input of a specific entity
 
@@ -265,7 +409,7 @@ Templates are used for common actions like sending text messages or requesting i
   </tr>
 </table>
 
-### Value transition
+## Value transition
 
 **Usage:** Change states based on entity value (e.g. after input). 
 
@@ -315,9 +459,6 @@ Uses max_age=0, which means only values received in the last message are used.
 
 To see all the templates in action check out the [Example chatbot](https://github.com/prihoda/golem-example).
 
-# Response types
-
-Docs in progress, check the [interfaces/facebook/responses.py](https://github.com/prihoda/golem/blob/master/interfaces/facebook/responses.py) file. 
 
 # Platforms
 
