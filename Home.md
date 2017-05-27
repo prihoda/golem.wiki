@@ -119,19 +119,17 @@ Some entities have special meaning:
 
 Context can be accessed and modified using the following functions:
 
-### context.get_all(self, entity, max_age=None, limit=None, key='value', ignored_values=[])
+#### context.get_all(entity, max_age=None, key='value', ...)
 
 Get list of all values of an entity up to max_age.
 
 The *key* parameter defines whether to return the whole dictionary (key=None) or only the value field (key='value').
 
-### context.get(self, entity, max_age=None, key='value', ignored_values=[])
+#### context.get(entity, max_age=None, key='value', ...)
 
 Get the single newest value of an entity up to max_age. Returns None if no value is present. 
 
-Values in ignored_values are skipped.
-
-### context.get_age(self, entity, max_age=None, key='value', ignored_values=[])
+#### context.get_age(entity, max_age=None, key='value', ...)
 
 Shortcut to get value, age pair:
 ```python
@@ -142,18 +140,17 @@ query_value = query.get('value')
 query_age = query.get('age')
 ```
 
-
 Returns None, None if no value up to max_age is present.
 
-### context.get_all_first(self, entity, max_age=None, key='value')
+#### context.get_all_first(self, entity, max_age=None, key='value')
 
 Get list of all newest values (received in the same message) up to max_age. Returns [] if no values are present.
 
-### context.has_any(self, entities, max_age=None):
+#### context.has_any(self, entities, max_age=None):
 
 Check whether the context contains values of any of the specified entities. Can be used to check whether this state understands the message or whether we should manually move somewhere else (e.g. to the default state).
 
-### context.set(self, entity, value_dict):
+#### context.set(self, entity, value_dict):
 
 Add a custom value with age=0 to the context:
 ```python
