@@ -294,10 +294,10 @@ And in the default.root state, we will decide where to go based on extracted ent
 ```python
 def action_default(state):
     # If 'query' or 'budget' entity is present, move to the search.root state and call the accept action
-    if state.dialog.context.has_any(['query','budget']):
+    if state.dialog.context.has_any(['query','budget'], max_age=0):
         return None, 'recommend.root:accept'
     # If 'currency' entity is present, move to currency.update state and call the accept action
-    if state.dialog.context.has_any(['currency']):
+    if state.dialog.context.has_any(['currency'], max_age=0):
         return None, 'currency.update:accept'
     
     return 'Not sure what you mean :P', None
@@ -329,17 +329,17 @@ This is how the whole process works:
 
 1. Wait for new message
 2. Parse message using Wit
-  - If *_state* entity is received in message, move to *_state* (used in button callbacks). If *_state* has *:action* suffix, run the action, otherwise run the *init* action (!).
-  - Otherwise if *intent* is received in message
-      - Look at all states of the **current** flow. If they have an 'intent' field that matches the intent, move there.
-      - Look at all flows, if a flow's name or its 'intent' field matches the current intent, move to flow.root
+    - If *_state* entity is received in message, move to *_state* (used in button callbacks). If *_state* has *:action* suffix, run the action, otherwise run the *init* action (!).
+    - Otherwise if *intent* is received in message
+        - Look at all states of the **current** flow. If they have an 'intent' field that matches the intent, move there.
+        - Look at all flows, if a flow's name or its 'intent' field matches the current intent, move to flow.root
 3. Run *accept* action of current state, return tuple (messages, new_state). 
 4. Send messages returned by action (if any)
 5. Check state name returned by action
-  - If None, stay in current state. Continue from 1. 
-  - If negative number, move back that number of times. For example, -1 moves to the previous state 
-  - If state name has ':init' suffix or no suffix, move to the state and continue from 6.
-  - Otherwise if state has ':accept' suffix, move to the state and continue from 3.
+    - If None, stay in current state. Continue from 1. 
+    - If negative number, move back that number of times. For example, -1 moves to the previous state 
+    - If state name has ':init' suffix or no suffix, move to the state and continue from 6.
+    - Otherwise if state has ':accept' suffix, move to the state and continue from 3.
 6. Run *init* action of new state, return tuple (messages, new_state) and continue from 4. Or if no init action was defined, continue from 1.
   
 To sum up, moving between states can be done in three ways:
