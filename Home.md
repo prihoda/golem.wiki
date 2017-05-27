@@ -337,9 +337,9 @@ This is how the whole process works:
 4. Send messages returned by action (if any).
 5. Check state name returned by action:
     - If None, stay in current state. Continue from 1. 
-    - Otherwise if negative number, move back that number of times and run the *init* action. For example, -1 moves to the previous state .
-    - Otherwise if state name has ':init' suffix or no suffix, move to the state and continue from 6.
-    - Otherwise if state has ':accept' suffix, move to the state and continue from 3.
+    - Otherwise if negative number, move back that number of times and run the *init* action. For example, -1 moves to the previous state.
+    - Otherwise if state name has ':init' suffix or no suffix, move there and continue from 6.
+    - Otherwise if state has ':accept' suffix, move there and continue from 3.
 6. Run *init* action of new state, return tuple (messages, new_state) and continue from 4. Or if no init action was defined, continue from 1.
   
 To sum up, moving between states can be done in three ways:
