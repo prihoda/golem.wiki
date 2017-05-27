@@ -111,9 +111,7 @@ query = context.get('query')
 Some entities have special meaning:
 
 - *_state*: Used to move to a different state when received in payload
-    - For example '_state' : {'value' : 'default.root:accept', ...}
 - *_message_text*: Plaintext of the message received from the user
-    - For example '_message_text' : {'value' : 'Hi, how are you?', ...}
 
 ## Context functions
 
@@ -130,6 +128,8 @@ query = context.get('query', max_age=0)
 print(query) # 'concert'
 query = context.get('query', max_age=0, key=None)
 print(query) # {'value' : 'concert', 'age':0, ...}
+text = context.get('_message_text', max_age=0)
+print(text) # 'Are there any concerts?'
 ```
 
 #### context.get_all(entity, max_age=None, key='value', ...)
