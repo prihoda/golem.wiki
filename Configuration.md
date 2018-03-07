@@ -36,14 +36,14 @@ GOLEM_SETTINGS = {
     }
 }
 ```
+If you start the bot now, you should see the testing chat interface on [localhost](http://localhost:8000/).
 
 ## Facebook configuration
 To be discoverable by facebook, you can either host the bot on a public IP or use [ngrok](http://ngrok.io).
 
-You will need:
-* A facebook page
-* A facebook app
+You will need a FB page and a FB application.
+
 ### Creating the facebook app
-Make sure the bot is running, then go to [https://developers.facebook.com/apps](https://developers.facebook.com/apps), an create an app.
+Make sure the bot is running, then  create an app @ [https://developers.facebook.com/apps](https://developers.facebook.com/apps).
 * Activate _Webhooks_, select _Page_ from the dropdown, click _Edit Subscription_ and add your URL, for example `https://xxx.ngrok.io/chatbot/messenger/VERIFY_TOKEN FROM settings.py/`. The verify token must match the one in your settings.py.
 * Activate _Messenger_, generate an access token for your page and paste it to `settings.py`. Then click _Edit events_, check`messages, messaging_postbacks` and subscribe your bot to the page.
