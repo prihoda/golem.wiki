@@ -26,7 +26,7 @@ First install the following tools:
 
 The easiest way to use our module is using our [example project](https://github.com/prihoda/golem-example).
 
-Here's how to get started:
+**Here's how to get started:**
 
 ```bash
 
@@ -37,8 +37,8 @@ cd mychatbot
 # clone the example project
 git clone https://github.com/prihoda/golem-example .
 
-# create a virtual environment with python 3.5
-virtualenv -p python3.5 env
+# create a virtual environment with python 3.6
+virtualenv -p python3.6 env
 source env/bin/activate
 
 # install django-golem dependency
@@ -55,6 +55,7 @@ For Wit: create an account and and app on [Wit.ai](https://wit.ai).
 
 ### Running the server
 
+Golem uses Django + Redis + Celery.
 First run the Redis server (in a separate terminal window):
 
 ```bash
@@ -62,7 +63,7 @@ First run the Redis server (in a separate terminal window):
 ./PATH_TO_REDIS/src/redis-server
 ```
 
-And the ngrok tunnel to make our localhost visible to Facebook:
+And the ngrok tunnel to make your localhost visible to Facebook:
 
 ```bash
 # Run Ngrok tunnel to localhost
@@ -72,15 +73,19 @@ And the ngrok tunnel to make our localhost visible to Facebook:
 When you're done, you can finally run the chatbot server:
 
 ```bash
+python manage.py migrate   # creates database
 python manage.py runserver
 ```
 
 And the celery workers that will process our messages:
 
 ```bash
+# example == name of your django app
 celery -A example worker -l info
 celery -A example beat -l info
 ```
+
+And you're done!
 
 # Context
 
