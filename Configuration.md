@@ -8,7 +8,9 @@ Open your urls.py and add:
 from django.urls import path, include
 
 urlpatterns = [
+    # this is where endpoints for facebook, telegram etc. will be ...
     path('chatbot/', include('golem.urls')),
+    # ... show the web gui on index page
     path('', include('webgui.urls')),
 ]
 ```
