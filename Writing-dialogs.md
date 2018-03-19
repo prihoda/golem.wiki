@@ -8,5 +8,38 @@ Create a project there and copy your token to `GOLEM_CONFIG`.
 You can train Wit.ai on examples - type a sentence like `Hello world` and set its `intent` to `greeting`. Now if someone types a similar sentence, Wit.ai should classify it as `greeting`. See Wit docs for details.
 
 ## Creating dialog flows
-Dialogue with the chatbot consists of so-called flows. Each flow is essentially a module that handles conversation about a particular topic. So for example you might have flows for greeting, telling a joke, ordering a pizza etc.
+Dialogue with the chatbot consists of so-called **flows**. Each flow is essentially a module that handles conversation about a particular topic. So for example you might have flows for greeting, telling a joke, ordering a pizza etc.
+Each flow has one or more **states** that represent specific points in the conversation.
+
+Your dialog begins in a flow called *default*. Each flow starts in the *root* state. For example, if Wit.ai detects intent _greeting_, golem will move to state greeting.root if it exists.
+
+Flows are defined in python like this:
+
+```python
+{
+    'default' : { # name of the flow, automatically accept intent of the same name
+        'intent' : '(greeting|help)', # regex of additional intents to accept 
+        'states' : { # states of the flow
+            'root' : { # the root state, required. Will move here on intent 'greeting' or 'help'
+                'accept' : { # action defined by a template
+                    'template' : 'message',
+                    'params' : {
+                        'message' : 'Hi, welcome to IT support! :)',
+                        'next' : 'question'
+                    }
+                }
+            },
+            'question' : { 
+                'init' : my_custom_action, # action defined by a function
+                'accept' : my_input_action
+            },
+            'like' : {
+                'intent' : 'like', # move to this state if intent 'like' is accepted in the 'default' flow
+                'accept' : my_like_action
+            }
+         ...
+        }
+    }
+```
+
 TODO
