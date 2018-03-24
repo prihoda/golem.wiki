@@ -19,7 +19,7 @@ Golem reads all settings from your [django](https://docs.djangoproject.com/en/2.
 Inside it, create a dict like this:
 
 ```python
-GOLEM_SETTINGS = {
+GOLEM_CONFIG = {
     # first the boring config stuff ...
     'REDIS': {
         'HOST': localhost,
@@ -38,6 +38,15 @@ GOLEM_SETTINGS = {
     }
 }
 ```
+Don't forget to include golem and webgui in INSTALLED_APPS.
+```python3
+INSTALLED_APPS = [
+  ...
+  golem,
+  webgui,
+]
+```
+
 If you start the bot now, you should see the testing chat interface on [localhost](http://localhost:8000/).
 
 ## Facebook configuration
