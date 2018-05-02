@@ -42,4 +42,7 @@ Flows are defined in python like this:
     }
 ```
 
+Each action can either be hardcoded in the dialog definition, or you can use your own function such as my_like_action. This function must take one parameter - state (more on that later) and returns a tuple of (response, next_state_name).
+
+
 TODO
