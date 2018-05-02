@@ -42,7 +42,13 @@ Flows are defined in python like this:
     }
 ```
 
-Each action can either be hardcoded in the dialog definition, or you can use your own function such as my_like_action. This function must take one parameter - state (more on that later) and returns a tuple of (response, next_state_name).
+Each action can either be hardcoded in the dialog definition, or you can use your own function such as my_like_action. This function must take one parameter - state (more on that later) and returns a tuple of (response, next_state_name). For example:
 
-You also need to register the flow in the `BOTS`section of `GOLEM_CONFIG``. This way, you can easily enable and disable flows. 
+```
+def my_like_action(state: State) -> tuple:
+    msg = # your logic here
+    return msg, "default.root"
+```
+
+You also need to register the flow in the `BOTS`section of `GOLEM_CONFIG`. This way, you can easily enable and disable flows. 
 TODO
