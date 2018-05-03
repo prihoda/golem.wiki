@@ -49,6 +49,8 @@ def my_like_action(state: State) -> tuple:
     msg = # your logic here
     return msg, "default.root"
 ```
+The returned message can be simply a string, an instance of `golem.core.responses.MessageElement` or a list of responses. The next state can either be a state name or None (if the bot should stay in the same state).
+
 
 You also need to register the flow in the `BOTS`section of `GOLEM_CONFIG`. This way, you can easily enable and disable flows. 
 TODO
