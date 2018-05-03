@@ -53,6 +53,11 @@ def my_like_action(state: State) -> tuple:
     msg = # your logic here
     msg_1 = TextMessage("Hello World")
     msg_1.with_button(LinkButton("Our website", "http://example.com"))
+    msg_2 = GenericTemplateMessage()
+    msg_2.add_element(GenericTemplateElement(
+        title="List item #1",
+        image_url="http://placehold.it/300x300"
+    ))
     return [msg, msg_1, "Another message"], "default.root"
 ```
 The returned message can simply be a string, an instance of `golem.core.responses.MessageElement` or a list of responses. The next state can be either a state name, like `default.root:accept` or None (if the bot should stay in the same state).
