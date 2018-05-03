@@ -51,7 +51,9 @@ Each action can either be hardcoded in the dialog definition, or you can use you
 ```python
 def my_like_action(state: State) -> tuple:
     msg = # your logic here
-    return msg, "default.root"
+    msg_1 = TextMessage("Hello World")
+    msg_1.with_button(LinkButton("Our website", "http://example.com"))
+    return [msg, msg_1, "Another message"], "default.root"
 ```
 The returned message can simply be a string, an instance of `golem.core.responses.MessageElement` or a list of responses. The next state can be either a state name, like `default.root:accept` or None (if the bot should stay in the same state).
 
