@@ -42,11 +42,11 @@ Flows are defined in python like this:
     }
 ```
 
-The bot moves between states when:
-* the extracted `intent` matches one of flows, this triggers its `root` state
-* you set the `next` parameter or you return a state name from an action
+**The bot moves between states when:**
+* the extracted **intent** matches one of flows, this triggers its **root** state
+* you set the **next** parameter or you return a **state name** from an action
 
-Each action can either be hardcoded in the dialog definition, or you can use your own function such as my_like_action. This function must take one parameter - state (more on that later) and returns a tuple of (response, next_state_name). For example:
+Each action can either be **hardcoded** in the dialog definition, **or** you can use your own **function** such as `my_like_action`. This function must take one parameter - state (more on that later) and returns a tuple of (response, next_state_name). For example:
 
 ```python
 def my_like_action(state: State) -> tuple:
@@ -60,8 +60,14 @@ def my_like_action(state: State) -> tuple:
     ))
     return [msg, msg_1, "Another message"], "default.root"
 ```
-The returned message can simply be a string, an instance of `golem.core.responses.MessageElement` or a list of responses. The next state can be either a state name, like `default.root:accept` or None (if the bot should stay in the same state).
+**The returned message** can be:
+* a string,
+* an instance of `golem.core.responses.MessageElement` or 
+* a list of responses.
+
+**The next state** can be either a state name, like `default.root:accept` or None (if the bot should stay in the same state).
 
 
-You also need to register the flow in the `BOTS`section of `GOLEM_CONFIG`. This way, you can easily enable and disable flows. 
-TODO
+You also need to **register the flow** in the `BOTS`section of `GOLEM_CONFIG`, as shown on the previous page. This way, you can easily enable and disable modules of your chatbot using the config file.
+
+That's the basics. Now go and make a chatbot!
