@@ -1,7 +1,7 @@
 
 # Response types
 
-Docs in progress, check the [golem/core/responses.py](https://github.com/prihoda/golem/blob/master/golem/core/responses.py) file.
+Docs in progress, check the [golem/core/responses](https://github.com/prihoda/golem/tree/master/golem/core/responses) package.
 
 ## Text message
 
