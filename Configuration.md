@@ -3,7 +3,16 @@
 It's easiest to get started by cloning our example project.
 
 Golem runs on top of [Django](https://www.djangoproject.com/) web server as a regular plugin.
-To get started, first install Django with `pip3 install django redis-server celery django-golem`.
+
+**You will need:**
+* Python 3.5+
+* Django (web server)
+* Celery (asynchronous task runner)
+* Redis  (in-memory database)
+* Golem framework
+
+
+You can install these with `pip3 install django redis-server celery django-golem`.
 
 
 Now you can create a skeleton project by running `django-admin startproject your_bot` in your shell.
