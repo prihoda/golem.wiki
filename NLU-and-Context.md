@@ -38,4 +38,22 @@ GOLEM_CONFIG = {
 ```
 
 # The Context
+
+So how can you actually use these **entities** the NLU has extracted?
+
+
+There is one special entity, the **intent**, that tells us the meaning of the sentence - what the user wants, that will have special meaning when you're writing conversation flows. Let's skip it for now.
+
+
+You can get to the entities through class `Context`, that has methods for querying and filtering.
+For example:
+
+TODO
+
+```python3
+context.get("location")             # returns the last known entity location
+context.get("location", max_age=0)  # returns the location received in last message
+context.has_any(["person", "company"], max_age=1)  # checks if there are any such entities
+```
+
 TODO
