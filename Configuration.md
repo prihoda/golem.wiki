@@ -1,6 +1,19 @@
-# Basic setup
+# Installation
 
 It's easiest to get started by cloning our example project.
+
+Golem runs on top of [Django](https://www.djangoproject.com/) web server as a regular plugin.
+To get started, first install Django with `pip3 install django redis-server celery django-golem`.
+
+
+Now you can create a skeleton project by running `django-admin startproject your_bot` in your shell.
+
+
+You should now have a new project directory. This directory contains `manage.py`, the script used to run the server and a directory with python code, containing `urls.py`, `settings.py` and other files.
+
+
+
+# Basic setup
 
 First, we will set up endpoints.
 Open your urls.py and add:
@@ -38,7 +51,7 @@ GOLEM_CONFIG = {
     }
 }
 ```
-Don't forget to include golem and webgui in INSTALLED_APPS.
+Don't forget to include golem and webgui in `INSTALLED_APPS` inside `settings.py`.
 ```python3
 INSTALLED_APPS = [
   ...
@@ -47,14 +60,30 @@ INSTALLED_APPS = [
 ]
 ```
 
+You can now start the chatbot like this:
+```bash
+./manage.py migrate        # first time setup of django database
+./manage.py runserver      # start the web server that communicates with chat services
+redis-server &             # a fast, in-memory database used by Golem
+celery -A your_bot worker  # start the worker threads
+
+```
+
+
 If you start the bot now, you should see the testing chat interface on [localhost](http://localhost:8000/).
 
-## Facebook configuration
-To be discoverable by facebook, you can either host the bot on a public IP or use [ngrok](http://ngrok.io).
 
-You will need a FB page and a FB application.
+Now you can configure integrations with messaging services like Facebook, choose your NLU service and finally write a chatbot.
+
+
+## Facebook configuration
+
+Facebook sends your chatbot a HTTP request each time there is a new message. The catch is that for this to work, you need a public IP address. If you don't have one, we recommend using [ngrok](http://ngrok.io).
+
+You will need a FB page that your users will message and a FB application that will be subscribed to it.
 
 ### Creating the facebook app
 Make sure the bot is running, then  create an app @ [https://developers.facebook.com/apps](https://developers.facebook.com/apps).
-* Activate _Webhooks_, select _Page_ from the dropdown, click _Edit Subscription_ and add your URL, for example `https://xxx.ngrok.io/chatbot/messenger/VERIFY_TOKEN FROM settings.py/`. The verify token must match the one in your settings.py.
-* Activate _Messenger_, generate an access token for your page and paste it to `settings.py`. Then click _Edit events_, check`messages, messaging_postbacks` and subscribe your bot to the page.
+* In FB's console, under Products, activate _Webhooks_, select your _Page_ from the dropdown, click _Edit Subscription_ and set your endpoint URL in format `https://xxx.ngrok.io/chatbot/messenger/VERIFY_TOKEN FROM settings.py/`. The verify token must match the one in your settings.py. Set the verify password in `settings.py`.
+* Under Products, activate _Messenger_, generate an access token for your page and add it to `settings.py`. Then click _Edit events_, check `messages` and `messaging_postbacks` and subscribe your bot to the page.
+Whoa! If you did everything correctly, your bot should now be connected to Facebook.
