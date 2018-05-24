@@ -14,10 +14,17 @@ First thought: you could use regular expressions. Would that work? Maybe for som
 A better option would be to use a **NLU** service. NLU stands for Natural Language Understanding and there are many NLU services today like Facebook's [Wit.ai](https://wit.ai) or Google's [Dialogflow](https://dialogflow.com/).
 
 ## Entity extraction
-Golem integrates with NLU services by using modules called `EntityExtractor`s. For example, you can use Wit.ai like this:
+We make it easy to use these with the `EntityExtractor` modules. Right now, you can use Wit.ai or your own logic for entity extraction. The config looks like this:
 
 ```python3
-# TODO
+settings.py
+GOLEM_CONFIG = {
+    "ENTITY_EXTRACTORS": [
+        WitExtractor("MY WIT TOKEN"),
+        CtuUsernameParser(),
+        CourseCodeParser(),
+    ],
+}
 ```
 
 # The Context
