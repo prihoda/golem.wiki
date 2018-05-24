@@ -88,4 +88,5 @@ Make sure the bot is running, then  create an app @ [https://developers.facebook
 * Under Products, activate _Messenger_, generate an access token for your page and add it to `settings.py`. Then click _Edit events_, check `messages` and `messaging_postbacks` and subscribe your bot to the page.
 
 
-Whoa! If you did everything correctly, your bot should now be connected to Facebook.
+If you did everything correctly, your bot should now be connected to Facebook.
+The next step is to finally start making your chatbot.
