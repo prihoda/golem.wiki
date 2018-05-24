@@ -11,7 +11,16 @@ It turns out that many bots today can't do this.
 First thought: you could use regular expressions. Would that work? Maybe for some sentences, yes. But people don't always write everything in the same way and it would be really difficult, if not impossible, to find the perfect regex.
 
 
-A better option would be to use a **NLU** service. NLU stands for Natural Language Understanding and there are many NLU services today like Facebook's [Wit.ai](https://wit.ai) or Google's [Dialogflow](https://dialogflow.com/).
+A better option would be to use a **NLU** service. NLU stands for **Natural Language Understanding** and there are many free online services today like Facebook's [Wit.ai](https://wit.ai) or Google's [Dialogflow](https://dialogflow.com/).
+
+
+Basically, it works like this:
+* You give **example sentences** to the NLU service
+* You specify **labels** for these sentences (e.g. "Hello world" -> {intent: greeting})
+* The NLU service uses AI algorithms to **predict** labels for previously unseen sentences
+Of course, this is far from perfect and many times, the sentences may be misclassified. The NLU service will always give you a confidence between 0 and 100 %. 
+
+The more example sentences you give, the better it will work.
 
 ## Entity extraction
 We make it easy to use these with the `EntityExtractor` modules. Right now, you can use Wit.ai or your own logic for entity extraction. The config looks like this:
