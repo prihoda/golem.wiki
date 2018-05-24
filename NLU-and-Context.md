@@ -1,0 +1,24 @@
+# Natural language understanding
+Let's say you want a chatbot that people can use to book plane and train tickets, among other things. 
+
+If a user sends the message _Find a flight from Prague to London for tomorrow_, it would be nice if the bot could understand:
+* that the user is looking for a flight - the **intent**,
+* that the user wants to go from Prague to London - the **location**,
+* that the user is just interested in tickets for tomorrow - the **datetime**.
+
+It turns out that many bots today can't do this.
+
+First thought: you could use regular expressions. Would that work? Maybe for some sentences, yes. But people don't always write everything in the same way and it would be really difficult, if not impossible, to find the perfect regex.
+
+
+A better option would be to use a **NLU** service. NLU stands for Natural Language Understanding and there are many NLU services today like Facebook's [Wit.ai](https://wit.ai) or Google's [Dialogflow](https://dialogflow.com/).
+
+## Entity extraction
+Golem integrates with NLU services by using modules called `EntityExtractor`s. For example, you can use Wit.ai like this:
+
+```python3
+# TODO
+```
+
+# The Context
+TODO
