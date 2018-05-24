@@ -17,7 +17,8 @@ A better option would be to use a **NLU** service. NLU stands for Natural Langua
 We make it easy to use these with the `EntityExtractor` modules. Right now, you can use Wit.ai or your own logic for entity extraction. The config looks like this:
 
 ```python3
-settings.py
+(settings.py)
+
 GOLEM_CONFIG = {
     "ENTITY_EXTRACTORS": [
         WitExtractor("MY WIT TOKEN"),
