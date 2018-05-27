@@ -1,6 +1,6 @@
 # Installation
 
-It's easiest to get started by cloning our example project.
+It's easiest to get started by cloning our [example project](https://github.com/mzilinec/golem-example-chatbot/).
 
 Golem runs on top of [Django](https://www.djangoproject.com/) web server as a regular plugin.
 
