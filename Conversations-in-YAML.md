@@ -1,0 +1,55 @@
+You can also define your flows using the [YAML](https://yaml.org) markup language.
+Start by creating a file like `flows.yml` and adding it to `GOLEM_CONFIG` like this:
+```python
+GOLEM_CONFIG = {
+  "BOTS": {
+    "mybot/bots/flows.yml"
+  }
+}
+```
+For larger projects, we recommend splitting flows into separate files and python modules.
+
+### Defining the conversation
+The most basic flow could look like this:
+```yaml
+greeting:
+  states:
+  - name: root
+    action:
+      text: "Hi :)"
+      next: "help.root:"
+```
+Here we have a flow called _greeting_ with just one state - _root_. The root state runs when the detected intent of the user is _greeting_. It says "Hi :)" and then it redirects to the _help_ flow.
+
+### The action
+The action can be one of two things:
+* a dict with a **hardcoded message**
+* a **python function** with your own logic
+
+### Hardcoded messages
+TODO
+
+### Python functions
+To use a function, just call it by its name, like this:
+```yaml
+action: actions.show_basket  # relative import from .actions
+action: my_bot.foo.baz       # absolute import
+```
+You will probably want to use one sooner or later. More on functions on the next page.
+
+### Redirecting the user
+You can redirect the user to another state with the __next__ attribute. If you put a colon (:) after the state's name, its action will be ran.
+```yaml
+next: "wait"       # moves to "wait" state of the current flow
+next: "bye.root:"  # moves to "bye.root" and runs its action
+```
+
+### Requirements
+Imagine that you are building a chatbot for booking plane tickets. Surely, before you show the search results to the user, you need to know where they're flying and where from (or the __entities__ location:from and location:to, if you want).
+
+You could put this logic inside a function, but this gets a bit tedious after some time. For this reason, we provide a shorthand - the __requirements__.
+
+For each state, you can **specify what entities it needs** before it can be run. You can also **filter** these and provide an action (**input prompt**) that will run if the requirements aren't met.
+
+```yaml
+```
