@@ -27,7 +27,16 @@ The action can be one of two things:
 * a **python function** with your own logic
 
 ### Hardcoded messages
-TODO
+The quickest way to get started. You can use these **attributes** inside the action:
+```yaml
+# text message and quick replies
+action:
+  text: "Hey there, what can I help you with?"
+  replies: ["Book a flight", "Compare prices", "Tell me a poem"]
+# an image
+action:
+# TODO docs
+```
 
 ### Python functions
 To use a function, just call it by its name, like this:
@@ -52,4 +61,15 @@ You could put this logic inside a function, but this gets a bit tedious after so
 For each state, you can **specify what entities it needs** before it can be run. You can also **filter** these and provide an action (**input prompt**) that will run if the requirements aren't met.
 
 ```yaml
+flight_search:
+  states:
+  - name:
+    require:
+    - entity: "location:to"
+      action:
+        text: "Where would you like to fly today?"
+        replies: ["Prague", "Paris", "London", "Brno"]
+    action: actions.show_ridiculously_expensive_tickets
 ```
+
+To get rid of irrelevant entities (for example, locations from previous searches), you can use a filter. You can read about filtering in **Context** documentation.
