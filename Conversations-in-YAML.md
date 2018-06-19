@@ -72,4 +72,18 @@ flight_search:
     action: actions.show_ridiculously_expensive_tickets
 ```
 
-To get rid of irrelevant entities (for example, locations from previous searches), you can use a filter. You can read about filtering in **Context** documentation.
+To get rid of irrelevant entities (for example, locations from previous searches), you can use a **filter**. You can read about filtering in **Context** documentation.
+
+## Advanced features
+
+### Specifying intent
+You can use regex to specify more intents that will activate a flow with the 'intent' attribute.
+```yaml
+help:
+  intent: "(notsure|help|greeting|question)"
+  states:
+  ...
+You can also assign intent to a state in the same way.
+
+### Temporary states
+TODO
