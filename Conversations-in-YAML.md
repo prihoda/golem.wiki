@@ -83,6 +83,7 @@ help:
   intent: "(notsure|help|greeting|question)"
   states:
   ...
+```
 You can also assign intent to a state in the same way.
 
 ### Temporary states
