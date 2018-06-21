@@ -94,3 +94,6 @@ TODO
 
 ### Temporary states
 TODO
+
+### Blocking states
+TODO
