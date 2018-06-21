@@ -86,5 +86,11 @@ help:
 ```
 You can also assign intent to a state in the same way.
 
+### Supported entities
+TODO
+
+### Entity transitions
+TODO
+
 ### Temporary states
 TODO
