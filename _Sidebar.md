@@ -15,5 +15,6 @@
 -->
 - [Configuration](https://github.com/prihoda/golem/wiki/Configuration)
 - [NLU and Context](https://github.com/prihoda/golem/wiki/NLU-and-Context)
+- [Conversation](https://github.com/prihoda/golem/wiki/The-conversation)
 - [Writing dialogs](https://github.com/prihoda/golem/wiki/Writing-dialogs)
 - [Response types](https://github.com/prihoda/golem/wiki/Response-types)
