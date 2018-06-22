@@ -1,9 +1,5 @@
-
-# Response types
-
 In addition to sending plain text, Golem supports multiple message and media templates.
 These are based on Facebook's Messenger API, but will work on other platforms as well.
-
 
 What you can send:
 * Text message (text + buttons + quick replies)
@@ -12,10 +8,9 @@ What you can send:
 * Image
 * Audio
 
+You can also check package [golem.core.responses](https://github.com/prihoda/golem/tree/master/golem/core/responses).
 
-You can also check the package [golem.core.responses](https://github.com/prihoda/golem/tree/master/golem/core/responses).
-
-## Text message
+### Text message
 
 ```python
 # can be defined directly as string
