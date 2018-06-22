@@ -18,5 +18,5 @@
 - [Conversation](https://github.com/prihoda/golem/wiki/The-conversation)
   - [YAML](https://github.com/prihoda/golem/wiki/Conversations-in-YAML)
   - [Python]()
-- [Writing dialogs](https://github.com/prihoda/golem/wiki/Writing-dialogs)
+- [Actions](https://github.com/prihoda/golem/wiki/Actions)
 - [Response types](https://github.com/prihoda/golem/wiki/Response-types)
