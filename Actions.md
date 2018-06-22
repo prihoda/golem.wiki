@@ -35,12 +35,14 @@ You can specify the function to be executed directly in the flow definition. You
 
 ```yaml
 default:
-- name: root
-  action:
-    text: "Hello!"
+  states:
+  - name: root
+    action:
+      text: "Hello!"
 like:
-- name: root
-  action: chatbot.like.actions.my_like_action
+  states:
+  - name: root
+    action: chatbot.like.actions.my_like_action
 ```
 
 ```python
