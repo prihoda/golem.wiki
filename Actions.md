@@ -19,7 +19,8 @@ The first parameter - the **response** you are sending **can be**:
 The templates are located in `golem.core.responses`. See [response types](https://github.com/prihoda/golem/wiki/Response-types) for more information.
 
 ### Moving between states
-To move to a state, use its name as the *next_state* parameter in dialog.send_message or when returning from the function. The state's name should be in format `flow.state`, such as `default.root`.
+To move to a state, use its name as the *next_state* parameter in `dialog.send_message` or when returning from the function. You can also use `dialog.move_to(state)`.
+The state's name should be in format `flow.state`, such as `default.root`.
 
 If you want to also execute the state's action, append a colon `:` after the state's name, like this: `default.root:`. 
 
