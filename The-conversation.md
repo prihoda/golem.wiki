@@ -1,4 +1,4 @@
-## Introduction: flows and states
+## Flows and states
 In most chatbots, you can think of the conversation as a set of states. Each state represents a specific point in conversation, e.g. you might have states for greeting, telling a joke, recommending restaurants and so on.
 Take a look at this picture: (TODO picture)
 
