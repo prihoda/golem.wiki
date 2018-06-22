@@ -27,7 +27,21 @@ Use `None` to stay in the same state.
 
 Warning: if you move to a new state using dialog.send_response, its action will be called synchronously before the function returns.
 
-### A quick example
+## Using action functions
+You can specify the function to be executed directly in the flow definition. You can use absolute or relative imports (relative to YAML file path). See [Conversations in YAML](https://github.com/prihoda/golem/wiki/Conversations-in-YAML) for more information.
+
+## A quick example
+
+```yaml
+default:
+- name: root
+  action:
+    text: "Hello!"
+like:
+- name: root
+  action: chatbot.like.actions.my_like_action
+```
+
 ```python
 def my_like_action(dialog: Dialog) -> tuple:
     msg = # your logic here
@@ -41,6 +55,3 @@ def my_like_action(dialog: Dialog) -> tuple:
     dialog.send_response("foo")
     return [msg, msg_1, "Another message"], "default.root"
 ```
-
-## Using action functions
-You can specify the function to be executed directly in the flow definition. You can use absolute or relative imports (relative to YAML file path). See [Conversations in YAML](https://github.com/prihoda/golem/wiki/Conversations-in-YAML) for more information.
