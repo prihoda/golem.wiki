@@ -121,3 +121,6 @@ default:
     blocking: true
   ...
 ```
+
+### Local entities
+TODO
