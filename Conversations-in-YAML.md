@@ -76,7 +76,9 @@ To get rid of irrelevant entities (for example, locations from previous searches
 
 ## Advanced features
 
-### Specifying intent
+Naturally, there are some problems that can arise when building complex chatbots. We provide a few features to deal with common issues that you might face.
+
+### Specifying intents
 You can use regex to specify more intents that will activate a flow with the 'intent' attribute.
 ```yaml
 help:
@@ -84,7 +86,7 @@ help:
   states:
   ...
 ```
-You can also assign intent to a state in the same way.
+You can also assign intent to a state in the same way. (TODO check new implementation on priority)
 
 ### Entity transitions
 Sometimes, moving by intent isn't sufficient. For example, you received the name of a restaurant and you'd like to move to its detail from any state. That's where entity transitions come in.
@@ -97,11 +99,25 @@ restaurant_detail:
 
 ### Supported entities
 Sometimes you can have a word with two meanings - two different entities. For example, 500 could be both a number and a restaurant name. Or 'i don't know' could both be an intent and a valid response to your question. In these cases, you can block the transition by marking the entity as supported. Entities that are required are supported by default.
+```yaml
+default:
+  supports:
+  - answer_yesno  # your entity name
+```
 
-TODO
+TODO (what else can I put there?)
 
 ### Temporary states
 TODO
 
 ### Blocking states
-TODO
+A blocking state is a state that doesn't allow any state transitions by intent or entities. You can only navigate away from it using custom logic or _state postbacks.
+In yaml:
+```yaml
+default:
+  ...
+  wait_for_midnight:
+    action: check_current_time
+    blocking: true
+  ...
+```
