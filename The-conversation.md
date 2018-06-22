@@ -5,11 +5,11 @@ Take a look at this picture: (TODO picture)
 Golem provides a **dialog manager** that makes it easy to define and move between these states. We further group states by the conversation topic into so-called **flows**, which you can use to split your bot into smaller independent packages.
 
 Each state consists of:
-- a unique *name*, in format "flow.state"
-- an *action* that will be run when the state is activated
-- (optional) *requirements* of the action
+- a unique **name**, in format "flow.state"
+- an **action** that will be run when the state is activated
+- (optional) **requirements** of the action
 
-The conversation begins in a flow called *default*. Each flow starts in the *root* state. Whenever a message with **intent** greeting is received, the bot moves to the greeting.root state.
+The conversation begins in a flow called *default*. Each flow starts in the *root* state. Whenever a message with intent *greeting* is received, the bot moves to the *greeting.root* state.
 
 Each action can either be a **hardcoded message** sent to the user, **or** a python **function**. This function must take one parameter - dialog (more on that later).
 
