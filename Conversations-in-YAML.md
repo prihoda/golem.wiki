@@ -89,11 +89,15 @@ You can also assign intent to a state in the same way.
 ### Entity transitions
 Sometimes, moving by intent isn't sufficient. For example, you received the name of a restaurant and you'd like to move to its detail from any state. That's where entity transitions come in.
 ```yaml
+restaurant_detail:
   entity-transitions:
   - venue_name
+  ...
 ```
 
 ### Supported entities
+Sometimes you can have a word with two meanings - two different entities. For example, 500 could be both a number and a restaurant name. Or 'i don't know' could both be an intent and a valid response to your question. In these cases, you can block the transition by marking the entity as supported. Entities that are required are supported by default.
+
 TODO
 
 ### Temporary states
