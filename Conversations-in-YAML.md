@@ -92,7 +92,7 @@ You can also assign intent to a state in the same way. (TODO check new implement
 Sometimes, moving by intent isn't sufficient. For example, you received the name of a restaurant and you'd like to move to its detail from any state. That's where entity transitions come in.
 ```yaml
 restaurant_detail:
-  entity-transitions:
+  accepts:  # entities that transition here
   - venue_name
   ...
 ```
