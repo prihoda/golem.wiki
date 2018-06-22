@@ -86,10 +86,11 @@ help:
 ```
 You can also assign intent to a state in the same way.
 
-### Supported entities
-TODO
-
 ### Entity transitions
+Sometimes, moving by intent isn't sufficient. For example, you received the name of a restaurant and you'd like to move to its detail from any state. That's where entity transitions come in.
+Todo
+
+### Supported entities
 TODO
 
 ### Temporary states
