@@ -8,6 +8,8 @@ What you can send:
 * Image
 * Audio
 
+First, import `golem.core.responses.*`.
+
 You can also check package [golem.core.responses](https://github.com/prihoda/golem/tree/master/golem/core/responses).
 
 ### Text message
