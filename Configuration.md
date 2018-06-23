@@ -1,13 +1,22 @@
 # Installation
+First, install Golem from PyPI. Then, you can use the Golm init script to generate a skeleton chatbot and start it.
+```bash
+pip3 install django-golem        # installs Golem framework
+golm init my_bot                 # creates a project in my_bot/
+cd my_bot && golm start my_bot   # starts the bot
+```
+The web chat app should now be running at [localhost](http://localhost:8000).
 
-It's easiest to get started by cloning our [example project](https://github.com/mzilinec/golem-example-chatbot/).
+You can also check out our [example project](https://github.com/mzilinec/golem-example-chatbot/).
+
+# Manual installation
 
 Golem runs on top of [Django](https://www.djangoproject.com/) web server as a regular plugin.
 
 **You will need:**
 * Python 3.5+
 * Django (web server)
-* Celery (asynchronous task runner)
+* Celery (asynchrIt's easiest to get started by cloningonous task runner)
 * Redis  (in-memory database)
 * Golem framework
 
@@ -22,7 +31,7 @@ You should now have a new project directory. This directory contains `manage.py`
 
 
 
-# Basic setup
+## Basic setup
 
 First, we will set up endpoints.
 Open your urls.py and add:
