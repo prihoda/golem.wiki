@@ -23,3 +23,4 @@
 - [Response types](https://github.com/prihoda/golem/wiki/Response-types)
 - [Messaging platforms](https://github.com/prihoda/golem/wiki/Messaging-platforms)
   - [Facebook Messenger](https://github.com/prihoda/golem/wiki/Messaging-platforms#facebook-messenger)
+  - [Telegram](https://github.com/prihoda/golem/wiki/Messaging-platforms#telegram)
