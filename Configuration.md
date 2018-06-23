@@ -93,18 +93,4 @@ If you start the bot now, you should see the testing chat interface on [localhos
 
 Now you can configure integrations with messaging services like Facebook, choose your NLU service and finally write a chatbot.
 
-
-## Facebook configuration
-
-Facebook sends your chatbot a HTTP request each time there is a new message. The catch is that for this to work, you need a public IP address. If you don't have one, we recommend using [ngrok](http://ngrok.io).
-
-You will need a FB page that your users will message and a FB application that will be subscribed to it.
-
-### Creating the facebook app
-Make sure the bot is running, then  create an app @ [https://developers.facebook.com/apps](https://developers.facebook.com/apps).
-* In FB's console, under Products, activate _Webhooks_, select your _Page_ from the dropdown, click _Edit Subscription_ and set your endpoint URL in format `https://xxx.ngrok.io/chatbot/messenger/VERIFY_TOKEN FROM settings.py/`. The verify token must match the one in your settings.py. Set the verify password in `settings.py`.
-* Under Products, activate _Messenger_, generate an access token for your page and add it to `settings.py`. Then click _Edit events_, check `messages` and `messaging_postbacks` and subscribe your bot to the page.
-
-
-If you did everything correctly, your bot should now be connected to Facebook.
 The next step is to finally start making your chatbot.
