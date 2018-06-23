@@ -13,6 +13,7 @@
 - **[Platforms](#platforms)**
 - **[Response types](#response-types)**
 -->
+- [Home](https://github.com/prihoda/golem/wiki/)
 - [Configuration](https://github.com/prihoda/golem/wiki/Configuration)
 - [NLU and Context](https://github.com/prihoda/golem/wiki/NLU-and-Context)
 - [Conversation](https://github.com/prihoda/golem/wiki/The-conversation)
