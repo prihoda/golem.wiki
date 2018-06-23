@@ -30,9 +30,9 @@ We make it easy to use these with the `EntityExtractor` modules. Right now, you 
 
 GOLEM_CONFIG = {
     "ENTITY_EXTRACTORS": [
-        WitExtractor("MY WIT TOKEN"),
-        CtuUsernameParser(),
-        CourseCodeParser(),
+        WitExtractor("MY WIT TOKEN"),  # Wit.AI
+        GolmNLU(),           # our own custom NLU engine (contact us for more information)
+        CourseCodeParser(),  # your own parser (here, used to detect university course codes)
     ],
 }
 ```
