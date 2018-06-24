@@ -14,9 +14,9 @@ You can also check out our [example project](https://github.com/mzilinec/golem-e
 Golem runs on top of [Django](https://www.djangoproject.com/) web server as a regular plugin.
 
 **You will need:**
-* Python 3.5+
+* Python 3.6+
 * Django (web server)
-* Celery (asynchrIt's easiest to get started by cloningonous task runner)
+* Celery (asynchronous task runner)
 * Redis  (in-memory database)
 * Golem framework
 
