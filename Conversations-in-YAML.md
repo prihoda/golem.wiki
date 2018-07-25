@@ -103,6 +103,10 @@ Sometimes you can have a word with two meanings - two different entities. For ex
 default:
   supports:
   - answer_yesno  # your entity name
+  - intent: "reaction"  # narrow down to specific value
+  - sentiment:  # list of supported values
+    - positive
+    - negative
 ```
 
 TODO (what else can I put there?)
